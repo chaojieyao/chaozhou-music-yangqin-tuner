@@ -143,14 +143,14 @@
 
   <section class="card tips">
     <h2>潮乐律制说明</h2>
-    <p>潮乐固定音乐器传统接近<b>七平均律</b>（八度七等分，二度约 171 音分），<b>不是十二平均律</b>；表中偏移为相对平均律自然音级的实测参照音分，中立音按此预留。</p>
+    <p>潮乐参数：1：0、2：-4、3：-20、4：+30、5：-4、6：-9、7：-30。潮州音乐模式以潮乐目标频率作为 0 音分基准；十二平均律使用标准律基准。</p>
     <table class="zhou" id="zhouTable">
       <thead><tr><th>唱名</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
       <tbody id="zhouBody"></tbody>
     </table>
     <p style="margin-top:8px;">1. 先定 <b>A4 基准</b>与<b>宫音</b>，再选参照音逐弦对照。</p>
     <p>2. 指针居中偏绿即为音准；偏左=偏低，偏右=偏高，实测允许约 ±5 音分。</p>
-    <p>3. 潮州音乐模式下的 4、7 为中立音，按韵味微调；切到十二平均律可做对照校音。</p>
+    <p>3. 潮州音乐模式下按潮乐定音回中；切到十二平均律，同一根弦会显示对应的偏移。</p>
   </section>
 
 </div>
@@ -161,11 +161,11 @@
   var NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
   var SCALE_STEP = [0, 2, 4, 5, 7, 9, 11];
   var JIN = ['宫','商','角','清角','徵','羽','变宫'];
-  var BASE_CENTS = [0, -4, -20, 30, -5, -9, -44];
+  var CHAOZHOU_OFF = [0, -4, -20, 30, -4, -9, -30];
 
   var MODES = {
-    1:{ name:'潮州音乐', desc:'按潮乐实测音分定弦，七声自然音级预留偏低/偏高的中立音韵味。', off:BASE_CENTS.slice(), dead:[] },
-    2:{ name:'十二平均律', desc:'不带潮乐偏移，按十二平均律自然音级定音，用于对照或合奏校音。', off:[0,0,0,0,0,0,0], dead:[] }
+    1:{ name:'潮州音乐', desc:'潮乐自定义偏移，以潮乐目标频率为 0 基准。', off:CHAOZHOU_OFF, dead:[] },
+    2:{ name:'十二平均律', desc:'标准十二平均律，无额外偏移。', off:[0,0,0,0,0,0,0], dead:[] }
   };
 
   var ROOTS = [
@@ -390,23 +390,28 @@
   function updateReadout(freq, now){
     if(freq && freq>0){
       state.lastValidTime = now;
-      var info = freqToNearest(freq);
       var cents;
+      var labelText, subText;
       if(state.target){
-        cents = 1200*Math.log2(freq/state.target.freq);
-        state.lastCents = cents;
-        state.lastInfo = {
-          title: state.target.label, sub: '目标 '+state.target.freq.toFixed(2)+' Hz · 实测 '+freq.toFixed(2)+' Hz',
-          cents: cents
-        };
+        // 选中目标音：以目标频率为 0 基准
+        cents = 1200 * Math.log2(freq / state.target.freq);
+        labelText = state.target.label;
+        subText = '目标 '+state.target.freq.toFixed(2)+' Hz · 实测 '+freq.toFixed(2)+' Hz';
       } else {
         var m = matchJin(freq);
-        cents = info.cents;
-        state.lastCents = cents;
-        var label = info.name + info.octave;
-        if(m) label = m.num+' '+m.jin+' · '+info.name+info.octave;
-        state.lastInfo = { title: label, sub: freq.toFixed(2)+' Hz', cents: cents };
+        if(m){
+          cents = 1200 * Math.log2(freq / m.freq);
+          labelText = m.num+' '+m.jin+' · '+m.name;
+          subText = freq.toFixed(2)+' Hz';
+        }else{
+          var info = freqToNearest(freq);
+          cents = info.cents;
+          labelText = info.name + info.octave;
+          subText = freq.toFixed(2)+' Hz';
+        }
       }
+      state.lastCents = cents;
+      state.lastInfo = { title: labelText, sub: subText, cents: cents };
       renderInfo(state.lastInfo);
       return;
     }
