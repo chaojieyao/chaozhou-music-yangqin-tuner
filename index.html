@@ -2,380 +2,479 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>扬琴 · 潮州音乐调音器</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#17110d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="扬琴演奏潮州音乐专用调音器：按潮乐实测音分定音，麦克风拾音、指针音分指示、读数停留2.3秒，A4 430–450Hz 可调。">
+<title>扬琴·潮州音乐调音器 v1.5</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{
-  background:#17110d;
-  color:#e9d9b8;
-  padding:16px;
-  max-width:600px;
-  margin:0 auto;
-}
-h1{
-  text-align:center;
-  color:#e8b86a;
-  font-size:28px;
-  margin-bottom:6px;
-}
-.subtitle{
-  text-align:center;
-  color:#c9a874;
-  font-size:14px;
-  margin-bottom:20px;
-}
-.card{
-  background:#261b15;
-  border-radius:16px;
-  padding:18px;
-  margin-bottom:16px;
-  border:1px solid #38281f;
-}
-.card-title{
-  color:#d6b078;
-  font-size:17px;
-  margin-bottom:12px;
-}
-.slider-wrap{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.slider-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-#freqVal{
-  font-size:36px;
-  color:#e8b86a;
-  font-weight:bold;
-}
-input[type="range"]{
-  width:100%;
-  accent-color:#e8b86a;
-}
-.mode-buttons{
-  display:flex;
-  gap:10px;
-}
-.mode-btn{
-  flex:1;
-  padding:12px 8px;
-  border-radius:10px;
-  border:none;
-  font-size:16px;
-  background:#35271e;
-  color:#c9a874;
-  cursor:pointer;
-}
-.mode-btn.active{
-  background:#e8b86a;
-  color:#261b15;
-  font-weight:bold;
-}
-#dialBox{
-  position:relative;
-  height:220px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-.dial{
-  width:90%;
-  height:110px;
-  background:linear-gradient(to right, #6b3a20 0%, #2f703b 45%, #2f703b 55%, #6b3a20 100%);
-  border-radius:110px 110px 0 0;
-  position:relative;
-}
-.dial-mark{
-  position:absolute;
-  bottom:0;
-  width:2px;
-  height:12px;
-  background:#e8b86a;
-}
-.needle{
-  position:absolute;
-  bottom:0;
-  left:50%;
-  width:4px;
-  height:95px;
-  background:#e8b86a;
-  transform-origin:bottom center;
-  border-radius:3px;
-  transition:transform 0.08s linear;
-}
-.needle-base{
-  position:absolute;
-  bottom:0;
-  left:50%;
-  transform:translateX(-50%);
-  width:22px;
-  height:22px;
-  border-radius:50%;
-  background:#e8b86a;
-}
-.dial-label{
-  position:absolute;
-  bottom:4px;
-  color:#d6b078;
-  font-size:13px;
-}
-.lbl-50{left:8%}
-.lbl0{left:calc(50% - 10px)}
-.lblp50{right:8%}
-#micBtn{
-  width:100%;
-  padding:14px;
-  border:none;
-  border-radius:12px;
-  font-size:16px;
-  background:#e8b86a;
-  color:#17110d;
-  font-weight:bold;
-  cursor:pointer;
-  margin:10px 0;
-}
-#micBtn.on{
-  background:#429b54;
-  color:#fff;
-}
-.ref-item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:8px 6px;
-  border-radius:8px;
-  margin-bottom:4px;
-  background:#302219;
-}
-.ref-name{color:#e9d9b8}
-.ref-play{
-  border:none;
-  background:#e8b86a;
-  color:#17110d;
-  width:28px;
-  height:28px;
-  border-radius:50%;
-  cursor:pointer;
-}
-.info-text{
-  text-align:center;
-  color:#b4966c;
-  margin-top:8px;
-  min-height:20px;
-}
+  :root{
+    --bg:#17110d; --bg2:#211812;
+    --card:#251c15; --card2:#30241b; --card3:#3a2c21;
+    --line:#3d2e22;
+    --ink:#f2e8d8; --sub:#b99b76; --sub2:#8f7355;
+    --gold:#e8b86a; --gold-deep:#c99a4e;
+    --good:#6fc47d; --bad:#e0715f;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:radial-gradient(120% 90% at 50% 0%, var(--bg2) 0%, var(--bg) 60%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    padding-bottom:env(safe-area-inset-bottom); min-height:100vh;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:18px 16px 44px;}
+  header{text-align:center;padding:10px 0 18px;}
+  header h1{font-size:23px;margin:0 0 6px;letter-spacing:3px;color:var(--gold);font-weight:800;}
+  header p{font-size:12px;margin:0;color:var(--sub);letter-spacing:.5px;}
+  .card{background:linear-gradient(180deg, var(--card) 0%, #221a13 100%);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:15px;box-shadow:var(--shadow);}
+  .card h2{font-size:13px;margin:0 0 14px;color:var(--sub);font-weight:600;letter-spacing:1px;}
+  .a4-row{display:flex;align-items:baseline;justify-content:space-between;}
+  .a4-val{font-size:36px;font-weight:800;color:var(--ink);letter-spacing:1px;}
+  .a4-val small{font-size:14px;color:var(--sub);font-weight:500;margin-left:5px;}
+  .a4-label{font-size:13px;color:var(--sub);}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;margin:16px 0 6px;height:6px;border-radius:999px;background:var(--card3);outline:none;}
+  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--gold) var(--fill,50%),var(--card3) var(--fill,50%));}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--gold);margin-top:-8px;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer;}
+  input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:var(--card3);}
+  input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:var(--gold);}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--gold);}
+  .a4-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--sub2);margin-top:4px;}
+  .mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
+  .mode-btn{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:13px 4px;text-align:center;color:var(--ink);font-size:13px;cursor:pointer;transition:all .15s ease;}
+  .mode-btn.active{background:linear-gradient(180deg,var(--gold) 0%,var(--gold-deep) 100%);border-color:var(--gold);color:#2a1f14;font-weight:700;box-shadow:0 6px 16px rgba(232,184,106,.25);}
+  .mode-desc{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--sub);}
+  .ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .ctrl-row label{font-size:13px;color:var(--sub);}
+  select{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600;}
+  .meter-card{text-align:center;}
+  .dial{position:relative;width:100%;max-width:400px;margin:6px auto 0;}
+  .dial svg{width:100%;height:auto;display:block;}
+  .readout{margin-top:10px;}
+  .readout .note{font-size:38px;font-weight:800;letter-spacing:1px;color:var(--ink);min-height:46px;}
+  .readout .note small{font-size:18px;color:var(--sub);font-weight:500;}
+  .readout .freq{font-size:14px;color:var(--sub);margin-top:4px;min-height:20px;}
+  .cents-badge{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;padding:5px 16px;border-radius:999px;letter-spacing:.5px;}
+  .cents-good{background:rgba(111,196,125,.16);color:var(--good);border:1px solid rgba(111,196,125,.35);}
+  .cents-off{background:rgba(224,113,95,.14);color:var(--bad);border:1px solid rgba(224,113,95,.3);}
+  .target-line{font-size:12.5px;color:var(--sub);margin-top:8px;min-height:18px;}
+  .mic-btn{display:block;width:100%;padding:16px;border:none;border-radius:17px;background:linear-gradient(180deg,var(--gold) 0%,var(--gold-deep) 100%);color:#2a1f14;font-size:16px;font-weight:800;letter-spacing:3px;cursor:pointer;box-shadow:0 8px 22px rgba(232,184,106,.22);transition:all .15s ease;}
+  .mic-btn.on{background:linear-gradient(180deg,var(--good) 0%,#4fa660 100%);color:#0f1f13;box-shadow:0 8px 22px rgba(111,196,125,.22);}
+  .mic-hint{font-size:11.5px;color:var(--sub2);text-align:center;margin:10px 6px 0;line-height:1.6;}
+  .ref-list{display:flex;flex-direction:column;gap:9px;}
+  .ref-item{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:13px 14px;cursor:pointer;transition:all .15s ease;}
+  .ref-item.active{border-color:var(--gold);background:#3d2c1f;}
+  .ref-item .jin{font-size:15px;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;background:var(--card3);flex:none;}
+  .ref-item.active .jin{background:var(--gold);color:#2a1f14;}
+  .ref-item .nm{flex:1;min-width:0;}
+  .ref-item .nm .n{font-size:15px;font-weight:600;}
+  .ref-item .nm .f{font-size:11.5px;color:var(--sub);margin-top:2px;}
+  .ref-item .off{font-size:11px;color:var(--sub2);width:74px;text-align:right;}
+  .ref-item .play{font-size:14px;color:var(--gold);flex:none;}
+  .tips{font-size:12px;color:var(--sub);line-height:1.8;}
+  .tips b{color:var(--ink);}
+  table.zhou{width:100%;border-collapse:collapse;margin-top:10px;font-size:11.5px;}
+  table.zhou th,table.zhou td{border:1px solid var(--line);padding:6px 6px;text-align:center;color:var(--sub);}
+  table.zhou th{color:var(--gold);}
 </style>
 </head>
 <body>
-<h1>扬琴 · 潮州音乐调音器</h1>
-<div class="subtitle">潮乐实测音分定音 · 读数停留 2.3 秒 · 指针音分指示</div>
+<div class="wrap">
 
-<div class="card">
-  <div class="card-title">基准音 A4（430 - 450 Hz 自由调节）</div>
-  <div class="slider-row">
-    <span id="freqVal">440</span>
-    <span>Hz</span>
-  </div>
-  <input type="range" id="a4Slider" min="430" max="450" value="440">
-</div>
+  <header>
+    <h1>扬琴 · 潮州音乐调音器</h1>
+    <p>潮乐实测音分定音 · 读数停留 2.3 秒 · 指针音分指示</p>
+  </header>
 
-<div class="card">
-  <div class="card-title">调式选择</div>
-  <div class="mode-buttons">
-    <button class="mode-btn active" data-mode="chaozhou">潮州音乐</button>
-    <button class="mode-btn" data-mode="equal">十二平均律</button>
-  </div>
-</div>
-
-<div class="card">
-  <div class="card-title">本曲宫音（1 = F4）</div>
-  <div id="dialBox">
-    <div class="dial">
-      <div class="dial-mark lbl-50"></div>
-      <div class="dial-mark lbl0"></div>
-      <div class="dial-mark lblp50"></div>
-      <div class="dial-label lbl-50">-50</div>
-      <div class="dial-label lbl0">0</div>
-      <div class="dial-label lblp50">+50</div>
-      <div class="needle" id="needle"></div>
-      <div class="needle-base"></div>
+  <section class="card">
+    <h2>基准音 A4（430 – 450 Hz 自由调节）</h2>
+    <div class="a4-row">
+      <div class="a4-val" id="a4Val">440<small>Hz</small></div>
+      <div class="a4-label" id="a4Label">标准音高</div>
     </div>
-  </div>
-  <button id="micBtn">开启麦克风调音</button>
-  <div class="info-text" id="infoText"></div>
-</div>
+    <input type="range" id="a4Slider" min="430" max="450" step="1" value="440">
+    <div class="a4-ticks"><span>430</span><span>440</span><span>450</span></div>
+  </section>
 
-<div class="card">
-  <div class="card-title">当前调式参照音（点击试听对照）</div>
-  <div id="refList"></div>
+  <section class="card">
+    <h2>调式选择</h2>
+    <div class="mode-grid" id="modeGrid"></div>
+    <div class="mode-desc" id="modeDesc"></div>
+  </section>
+
+  <section class="card meter-card">
+    <div class="ctrl-row" style="margin-bottom:12px;">
+      <label for="rootSelect">本曲宫音（1 = ）</label>
+      <select id="rootSelect"></select>
+    </div>
+
+    <div class="dial">
+      <svg viewBox="0 0 360 210" id="dialSvg">
+        <path d="M 30 185 A 150 150 0 0 1 330 185" fill="none" stroke="#3a2c21" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 127.5 151.7 A 150 150 0 0 1 232.5 151.7" fill="none" stroke="rgba(111,196,125,.35)" stroke-width="12" stroke-linecap="round"/>
+        <g id="tickG"></g>
+        <line id="needle" x1="180" y1="185" x2="180" y2="52" stroke="#e8b86a" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="180" cy="185" r="11" fill="#e8b86a"/>
+        <circle cx="180" cy="185" r="4" fill="#2a1f14"/>
+        <text x="30" y="201" fill="#b99b76" font-size="12" text-anchor="middle">-50</text>
+        <text x="180" y="201" fill="#b99b76" font-size="12" text-anchor="middle">0</text>
+        <text x="330" y="201" fill="#b99b76" font-size="12" text-anchor="middle">+50</text>
+      </svg>
+    </div>
+
+    <div class="readout">
+      <div class="note" id="noteName">—</div>
+      <div class="freq" id="freqText">点击下方按钮开启麦克风</div>
+      <div><span class="cents-badge" id="centsBadge">等待拾音</span></div>
+      <div class="target-line" id="targetLine"></div>
+    </div>
+  </section>
+
+  <button class="mic-btn" id="micBtn">开启麦克风调音</button>
+  <p class="mic-hint">需在手机浏览器中授权麦克风；想安装到桌面，请用浏览器菜单选择「添加到主屏幕 / 安装应用」。</p>
+
+  <section class="card">
+    <h2>当前调式参照音（点击试听对照）</h2>
+    <div class="ref-list" id="refList"></div>
+  </section>
+
+  <section class="card tips">
+    <h2>潮乐律制说明</h2>
+    <p>潮乐固定音乐器传统接近<b>七平均律</b>（八度七等分，二度约 171 音分），<b>不是十二平均律</b>；表中偏移为相对平均律自然音级的实测参照音分，中立音按此预留。</p>
+    <table class="zhou" id="zhouTable">
+      <thead><tr><th>唱名</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+      <tbody id="zhouBody"></tbody>
+    </table>
+    <p style="margin-top:8px;">1. 先定 <b>A4 基准</b>与<b>宫音</b>，再选参照音逐弦对照。</p>
+    <p>2. 指针居中偏绿即为音准；偏左=偏低，偏右=偏高，实测允许约 ±5 音分。</p>
+    <p>3. 潮州音乐模式下的 4、7 为中立音，按韵味微调；切到十二平均律可做对照校音。</p>
+  </section>
+
 </div>
 
 <script>
-const A4_DEFAULT = 440;
-const STAY_MS = 2300;
-let mode = "chaozhou";
-let a4 = A4_DEFAULT;
-let audioCtx, analyser, micStream;
-let stableTimer = null;
-let lastCents = 0;
-let needleAngle = 0;
+(function(){
+  "use strict";
+  var NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  var SCALE_STEP = [0, 2, 4, 5, 7, 9, 11];
+  var JIN = ['宫','商','角','清角','徵','羽','变宫'];
+  var BASE_CENTS = [0, -4, -20, 30, -5, -9, -44];
 
-// 潮州音乐偏移：1~7，音分
-const chaoOff = [0, -4, -20, 30, -4, -9, -30];
-const noteNames = ["F4","G4","A4","Bb4","C5","D5","E5"];
+  var MODES = {
+    1:{ name:'潮州音乐', desc:'按潮乐实测音分定弦，七声自然音级预留偏低/偏高的中立音韵味。', off:BASE_CENTS.slice(), dead:[] },
+    2:{ name:'十二平均律', desc:'不带潮乐偏移，按十二平均律自然音级定音，用于对照或合奏校音。', off:[0,0,0,0,0,0,0], dead:[] }
+  };
 
-const a4Slider = document.getElementById("a4Slider");
-const freqVal = document.getElementById("freqVal");
-const micBtn = document.getElementById("micBtn");
-const needle = document.getElementById("needle");
-const infoText = document.getElementById("infoText");
-const refList = document.getElementById("refList");
-const modeBtns = document.querySelectorAll(".mode-btn");
+  var ROOTS = [
+    {label:'F4', midi:65}, {label:'C4', midi:60}, {label:'D4', midi:62},
+    {label:'G4', midi:67}, {label:'A4', midi:69}
+  ];
 
-a4Slider.oninput = () => {
-  a4 = Number(a4Slider.value);
-  freqVal.textContent = a4;
-  renderRef();
-};
+  var HOLD_MS = 2300;
+  var state = {
+    a4: 440, mode: 1, rootMidi: 65,
+    target: null, running: false,
+    audioCtx: null, analyser: null, stream: null, raf: 0, buf: null,
+    lastValidTime: 0, lastCents: null, lastInfo: null, refOsc: null
+  };
 
-modeBtns.forEach(btn=>{
-  btn.onclick = ()=>{
-    modeBtns.forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    mode = btn.dataset.mode;
-    renderRef();
+  var $ = function(id){ return document.getElementById(id); };
+
+  function midiToFreq(midi, offCents){
+    offCents = offCents || 0;
+    return state.a4 * Math.pow(2, (midi - 69)/12) * Math.pow(2, offCents/1200);
   }
-});
-
-micBtn.onclick = async ()=>{
-  if(micStream){
-    stopMic();
-    return;
+  function freqToMidi(freq){
+    if(!freq || freq <= 0) return NaN;
+    return 12 * Math.log2(freq / state.a4) + 69;
   }
-  try{
-    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
-    micStream = stream;
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 2048;
-    const source = audioCtx.createMediaStreamSource(stream);
-    source.connect(analyser);
-    micBtn.classList.add("on");
-    micBtn.textContent = "麦克风已开启";
-    loopDetect();
-  }catch(e){
-    infoText.textContent = "麦克风权限失败";
+  function freqToNearest(freq){
+    var n = freqToMidi(freq);
+    var midi = Math.round(n);
+    var cents = (n - midi) * 100;
+    return { midi:midi, cents:cents, name:NOTE_NAMES[((midi%12)+12)%12], octave:Math.floor(midi/12)-1 };
   }
-};
 
-function stopMic(){
-  if(micStream) micStream.getTracks().forEach(t=>t.stop());
-  micStream = null;
-  if(audioCtx) audioCtx.close();
-  audioCtx = null;
-  micBtn.classList.remove("on");
-  micBtn.textContent = "开启麦克风调音";
-  setNeedle(0);
-}
+  var modeGrid = $('modeGrid');
+  Object.keys(MODES).forEach(function(k){
+    var b = document.createElement('div');
+    b.className = 'mode-btn' + (k==state.mode?' active':'');
+    b.innerHTML = MODES[k].name;
+    b.addEventListener('click', function(){
+      state.mode = parseInt(k,10);
+      state.target = null;
+      Array.prototype.forEach.call(modeGrid.children, function(c,i){
+        c.classList.toggle('active', Object.keys(MODES)[i]==k);
+      });
+      $('modeDesc').textContent = MODES[k].desc;
+      renderRefList(); renderZhouTable();
+    });
+    modeGrid.appendChild(b);
+  });
+  $('modeDesc').textContent = MODES[1].desc;
 
-function freqToCents(freq, targetFreq){
-  return 1200 * Math.log2(freq / targetFreq);
-}
+  var rootSelect = $('rootSelect');
+  ROOTS.forEach(function(r){
+    var opt = document.createElement('option');
+    opt.value = r.midi; opt.textContent = r.label;
+    rootSelect.appendChild(opt);
+  });
+  rootSelect.value = state.rootMidi;
+  rootSelect.addEventListener('change', function(){
+    state.rootMidi = parseInt(this.value,10);
+    state.target = null; renderRefList();
+  });
 
-function getTargetFreq(idx){
-  // idx 0~6 对应 1~7
-  const midiF = 53; // F4
-  let midi = midiF + idx;
-  let f = a4 * Math.pow(2, (midi - 69)/12);
-  if(mode === "chaozhou"){
-    f *= Math.pow(2, chaoOff[idx]/1200);
+  var slider = $('a4Slider');
+  function fillSlider(){
+    var pct = (state.a4 - 430) / (450 - 430) * 100;
+    slider.style.setProperty('--fill', pct + '%');
   }
-  return f;
-}
+  slider.addEventListener('input', function(){
+    state.a4 = parseInt(this.value,10);
+    $('a4Val').innerHTML = state.a4 + '<small>Hz</small>';
+    $('a4Label').textContent = state.a4===440 ? '标准音高' : (state.a4<440?'偏低基准':'偏高基准');
+    fillSlider();
+    if(state.target) state.target.freq = midiToFreq(state.target.midi, state.target.off);
+    renderRefList();
+  });
+  fillSlider();
 
-function renderRef(){
-  refList.innerHTML = "";
-  for(let i=0;i<7;i++){
-    const f = getTargetFreq(i);
-    const item = document.createElement("div");
-    item.className = "ref-item";
-    item.innerHTML = `<span class="ref-name">${i+1} ${noteNames[i]} ${f.toFixed(2)} Hz ${mode==="chaozhou"?chaoOff[i]+" 音分":""}</span>
-    <button class="ref-play">▶</button>`;
-    item.querySelector(".ref-play").onclick = ()=>playTone(f);
-    refList.appendChild(item);
+  var tickG = $('tickG');
+  for(var c=-50; c<=50; c+=10){
+    var ang = (-90 + (c+50)/100*180) * Math.PI/180;
+    var x1 = 180 + 138*Math.sin(ang), y1 = 185 - 138*Math.cos(ang);
+    var x2 = 180 + (c===0?126:131)*Math.sin(ang), y2 = 185 - (c===0?126:131)*Math.cos(ang);
+    var line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',x1); line.setAttribute('y1',y1);
+    line.setAttribute('x2',x2); line.setAttribute('y2',y2);
+    line.setAttribute('stroke', c===0?'#e8b86a':'#6b5140');
+    line.setAttribute('stroke-width', c===0?2.5:1.5);
+    tickG.appendChild(line);
   }
-}
-
-function playTone(freq){
-  const ac = new (window.AudioContext || window.webkitAudioContext)();
-  const osc = ac.createOscillator();
-  const gain = ac.createGain();
-  osc.connect(gain);
-  gain.connect(ac.destination);
-  osc.frequency.value = freq;
-  gain.gain.setValueAtTime(0.2, ac.currentTime);
-  osc.start();
-  osc.stop(ac.currentTime + 0.8);
-}
-
-function setNeedle(cents){
-  // -50 ~ +50 映射 -45 ~ +45 度
-  const clamp = Math.max(-50, Math.min(50, cents));
-  const deg = clamp * 0.9;
-  needle.style.transform = `rotate(${deg}deg)`;
-}
-
-function findPitch(buffer, sampleRate){
-  // 简单自相关基频
-  const N = buffer.length;
-  let bestLag = 0;
-  let bestCorr = -1;
-  for(let lag=50;lag<800;lag++){
-    let sum=0;
-    for(let i=0;i<N-lag;i++) sum += buffer[i]*buffer[i+lag];
-    if(sum>bestCorr){ bestCorr=sum; bestLag=lag; }
+  function setNeedle(cents){
+    cents = (cents===null||isNaN(cents)) ? 0 : Math.max(-50, Math.min(50, cents));
+    var ang = (-90 + (cents+50)/100*180) * Math.PI/180;
+    var needle = $('needle');
+    needle.setAttribute('x2', 180 + 128*Math.sin(ang));
+    needle.setAttribute('y2', 185 - 128*Math.cos(ang));
   }
-  if(bestCorr < 0.1) return null;
-  return sampleRate / bestLag;
-}
 
-async function loopDetect(){
-  if(!analyser) return;
-  const buf = new Float32Array(analyser.fftSize);
-  analyser.getFloatTimeDomainData(buf);
-  const f = findPitch(buf, audioCtx.sampleRate);
-  if(f){
-    // 找最接近的潮乐/十二平均律目标
-    let bestCents = Infinity;
-    let bestName = "";
-    for(let i=0;i<7;i++){
-      const t = getTargetFreq(i);
-      const c = freqToCents(f, t);
-      if(Math.abs(c) < Math.abs(bestCents)){
-        bestCents = c;
-        bestName = noteNames[i];
+  function buildRefs(){
+    var mode = MODES[state.mode];
+    var refs = [];
+    for(var oct=0; oct<3; oct++){
+      for(var i=0;i<7;i++){
+        var midi = state.rootMidi + SCALE_STEP[i] + 12*oct;
+        if(midi < 36 || midi > 96) continue;
+        var off = mode.off[i];
+        refs.push({
+          jin:JIN[i], num:(i+1), midi:midi, off:off,
+          freq:midiToFreq(midi, off),
+          name:NOTE_NAMES[((midi%12)+12)%12]+(Math.floor(midi/12)-1),
+          dead: mode.dead.indexOf(i)>=0
+        });
       }
     }
-    // 稳定计时
-    clearTimeout(stableTimer);
-    lastCents = bestCents;
-    setNeedle(bestCents);
-    infoText.textContent = `检测：${f.toFixed(1)} Hz | ${bestName} 偏差 ${bestCents.toFixed(1)} 音分`;
-    stableTimer = setTimeout(()=>{
-      // 停留结束回零
-      setNeedle(0);
-      infoText.textContent = "";
-    }, STAY_MS);
+    return refs;
   }
-  requestAnimationFrame(loopDetect);
-}
 
-renderRef();
-setNeedle(0);
+  function renderRefList(){
+    var list = $('refList');
+    list.innerHTML = '';
+    buildRefs().forEach(function(r){
+      var offTxt = r.off===0 ? '正律' : (r.off>0?'+':'')+r.off+' 音分';
+      if(r.dead) offTxt = '绝工';
+      var item = document.createElement('div');
+      item.className = 'ref-item' + (r.dead?' dead':'') +
+        (state.target && state.target.midi===r.midi && state.target.off===r.off ? ' active':'');
+      item.innerHTML =
+        '<div class="jin">'+r.num+'</div>'+
+        '<div class="nm"><div class="n">'+r.jin+' · '+r.name+'</div><div class="f">'+r.freq.toFixed(2)+' Hz</div></div>'+
+        '<div class="off">'+offTxt+'</div>'+
+        '<div class="play">▶</div>';
+      item.addEventListener('click', function(){
+        if(r.dead) return;
+        state.target = { midi:r.midi, off:r.off, freq:r.freq, label:r.num+' '+r.jin+' '+r.name };
+        playRef(r.freq);
+        Array.prototype.forEach.call(list.children, function(c){ c.classList.remove('active'); });
+        item.classList.add('active');
+        $('targetLine').textContent = '对照目标：' + state.target.label + '（' + r.freq.toFixed(2) + ' Hz）';
+      });
+      list.appendChild(item);
+    });
+  }
+
+  function renderZhouTable(){
+    var mode = MODES[state.mode];
+    var body = $('zhouBody');
+    var row1 = '<tr><th>偏移</th>';
+    for(var i=0;i<7;i++){
+      row1 += '<td>'+(mode.off[i]>0?'+':'')+mode.off[i]+'</td>';
+    }
+    row1 += '</tr>';
+    body.innerHTML = row1;
+  }
+
+  function ensureCtx(){
+    if(!state.audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      state.audioCtx = new AC();
+    }
+    if(state.audioCtx.state==='suspended') state.audioCtx.resume();
+  }
+  function playRef(freq){
+    ensureCtx(); stopRef();
+    var osc = state.audioCtx.createOscillator();
+    var gain = state.audioCtx.createGain();
+    osc.type = 'sine'; osc.frequency.value = freq;
+    var t = state.audioCtx.currentTime;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.25, t+0.03);
+    gain.gain.setValueAtTime(0.25, t+1.2);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t+1.8);
+    osc.connect(gain).connect(state.audioCtx.destination);
+    osc.start(t); osc.stop(t+1.85);
+    state.refOsc = osc;
+    osc.onended = function(){ state.refOsc=null; };
+  }
+  function stopRef(){
+    if(state.refOsc){ try{ state.refOsc.stop(); }catch(e){} state.refOsc=null; }
+  }
+
+  function autoCorrelate(buf, sr){
+    var SIZE = buf.length;
+    var rms = 0;
+    for(var i=0;i<SIZE;i++){ rms += buf[i]*buf[i]; }
+    rms = Math.sqrt(rms/SIZE);
+    if(rms < 0.015) return -1;
+    var minLag = Math.max(2, Math.floor(sr/2000));
+    var maxLag = Math.min(SIZE-2, Math.ceil(sr/65));
+    function corr(lag){
+      var c=0, step=2;
+      for(var i=0;i<SIZE-lag;i+=step){ c += buf[i]*buf[i+lag]; }
+      return c/((SIZE-lag)/step);
+    }
+    var bestLag=-1, bestCorr=0;
+    for(var lag=minLag; lag<=maxLag; lag++){
+      var v = corr(lag);
+      if(v>bestCorr){ bestCorr=v; bestLag=lag; }
+    }
+    if(bestLag<0 || bestCorr<0.001) return -1;
+    var c1=corr(bestLag-1), c2=corr(bestLag), c3=corr(bestLag+1);
+    var denom = (c1-2*c2+c3);
+    var shift = denom!==0 ? Math.max(-1,Math.min(1,(c1-c3)/(2*denom))) : 0;
+    return sr/(bestLag+shift);
+  }
+
+  function matchJin(freq){
+    var refs = buildRefs();
+    var best = null, bestC = 1200;
+    refs.forEach(function(r){
+      var d = Math.abs(1200*Math.log2(freq/r.freq));
+      if(d<bestC){ bestC=d; best=r; }
+    });
+    return bestC < 100 ? best : null;
+  }
+
+  function showIdle(){
+    $('noteName').textContent = '—';
+    $('freqText').textContent = '等待琴弦声音...';
+    var badge=$('centsBadge'); badge.textContent='等待拾音'; badge.className='cents-badge';
+    setNeedle(0);
+  }
+
+  function updateReadout(freq, now){
+    if(freq && freq>0){
+      state.lastValidTime = now;
+      var info = freqToNearest(freq);
+      var cents;
+      if(state.target){
+        cents = 1200*Math.log2(freq/state.target.freq);
+        state.lastCents = cents;
+        state.lastInfo = {
+          title: state.target.label, sub: '目标 '+state.target.freq.toFixed(2)+' Hz · 实测 '+freq.toFixed(2)+' Hz',
+          cents: cents
+        };
+      } else {
+        var m = matchJin(freq);
+        cents = info.cents;
+        state.lastCents = cents;
+        var label = info.name + info.octave;
+        if(m) label = m.num+' '+m.jin+' · '+info.name+info.octave;
+        state.lastInfo = { title: label, sub: freq.toFixed(2)+' Hz', cents: cents };
+      }
+      renderInfo(state.lastInfo);
+      return;
+    }
+    if(now - state.lastValidTime < HOLD_MS){
+      if(state.lastInfo) renderInfo(state.lastInfo);
+    } else {
+      state.lastCents = null; state.lastInfo = null;
+      showIdle();
+    }
+  }
+
+  function renderInfo(info){
+    $('noteName').innerHTML = info.title;
+    $('freqText').textContent = info.sub;
+    var badge=$('centsBadge');
+    var d = info.cents;
+    badge.textContent = (d>0?'+':'') + d.toFixed(1) + ' 音分 ' + (d>3?'偏高':d<-3?'偏低':'已准');
+    badge.className = 'cents-badge ' + (Math.abs(d)<=5?'cents-good':'cents-off');
+    setNeedle(d);
+  }
+
+  function tick(){
+    if(!state.analyser) return;
+    state.analyser.getFloatTimeDomainData(state.buf);
+    var freq = autoCorrelate(state.buf, state.audioCtx.sampleRate);
+    updateReadout(freq, Date.now());
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  async function startMic(){
+    ensureCtx();
+    try{
+      state.stream = await navigator.mediaDevices.getUserMedia({
+        audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:true }
+      });
+    }catch(err){
+      $('freqText').textContent = '麦克风授权失败或不可用，请检查浏览器权限';
+      return false;
+    }
+    var src = state.audioCtx.createMediaStreamSource(state.stream);
+    state.analyser = state.audioCtx.createAnalyser();
+    state.analyser.fftSize = 2048;
+    state.buf = new Float32Array(state.analyser.fftSize);
+    src.connect(state.analyser);
+    state.running = true;
+    state.lastValidTime = 0; state.lastCents=null; state.lastInfo=null;
+    var btn=$('micBtn'); btn.classList.add('on'); btn.textContent='关闭麦克风';
+    tick();
+    return true;
+  }
+
+  function stopMic(){
+    state.running = false;
+    cancelAnimationFrame(state.raf);
+    if(state.stream){ state.stream.getTracks().forEach(function(t){ t.stop(); }); state.stream=null; }
+    state.analyser=null; stopRef();
+    state.lastValidTime=0; state.lastCents=null; state.lastInfo=null;
+    var btn=$('micBtn'); btn.classList.remove('on'); btn.textContent='开启麦克风调音';
+    showIdle();
+  }
+
+  $('micBtn').addEventListener('click', function(){
+    if(state.running) stopMic(); else startMic();
+  });
+
+  renderRefList();
+  renderZhouTable();
+})();
 </script>
 </body>
 </html>
