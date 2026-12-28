@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>扬琴 · 潮州音乐调音器</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{
+  background:#17110d;
+  color:#e9d9b8;
+  padding:16px;
+  max-width:600px;
+  margin:0 auto;
+}
+h1{
+  text-align:center;
+  color:#e8b86a;
+  font-size:28px;
+  margin-bottom:6px;
+}
+.subtitle{
+  text-align:center;
+  color:#c9a874;
+  font-size:14px;
+  margin-bottom:20px;
+}
+.card{
+  background:#261b15;
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:16px;
+  border:1px solid #38281f;
+}
+.card-title{
+  color:#d6b078;
+  font-size:17px;
+  margin-bottom:12px;
+}
+.slider-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.slider-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+#freqVal{
+  font-size:36px;
+  color:#e8b86a;
+  font-weight:bold;
+}
+input[type="range"]{
+  width:100%;
+  accent-color:#e8b86a;
+}
+.mode-buttons{
+  display:flex;
+  gap:10px;
+}
+.mode-btn{
+  flex:1;
+  padding:12px 8px;
+  border-radius:10px;
+  border:none;
+  font-size:16px;
+  background:#35271e;
+  color:#c9a874;
+  cursor:pointer;
+}
+.mode-btn.active{
+  background:#e8b86a;
+  color:#261b15;
+  font-weight:bold;
+}
+#dialBox{
+  position:relative;
+  height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.dial{
+  width:90%;
+  height:110px;
+  background:linear-gradient(to right, #6b3a20 0%, #2f703b 45%, #2f703b 55%, #6b3a20 100%);
+  border-radius:110px 110px 0 0;
+  position:relative;
+}
+.dial-mark{
+  position:absolute;
+  bottom:0;
+  width:2px;
+  height:12px;
+  background:#e8b86a;
+}
+.needle{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  width:4px;
+  height:95px;
+  background:#e8b86a;
+  transform-origin:bottom center;
+  border-radius:3px;
+  transition:transform 0.08s linear;
+}
+.needle-base{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:#e8b86a;
+}
+.dial-label{
+  position:absolute;
+  bottom:4px;
+  color:#d6b078;
+  font-size:13px;
+}
+.lbl-50{left:8%}
+.lbl0{left:calc(50% - 10px)}
+.lblp50{right:8%}
+#micBtn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  background:#e8b86a;
+  color:#17110d;
+  font-weight:bold;
+  cursor:pointer;
+  margin:10px 0;
+}
+#micBtn.on{
+  background:#429b54;
+  color:#fff;
+}
+.ref-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 6px;
+  border-radius:8px;
+  margin-bottom:4px;
+  background:#302219;
+}
+.ref-name{color:#e9d9b8}
+.ref-play{
+  border:none;
+  background:#e8b86a;
+  color:#17110d;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  cursor:pointer;
+}
+.info-text{
+  text-align:center;
+  color:#b4966c;
+  margin-top:8px;
+  min-height:20px;
+}
+</style>
+</head>
+<body>
+<h1>扬琴 · 潮州音乐调音器</h1>
+<div class="subtitle">潮乐实测音分定音 · 读数停留 2.3 秒 · 指针音分指示</div>
+
+<div class="card">
+  <div class="card-title">基准音 A4（430 - 450 Hz 自由调节）</div>
+  <div class="slider-row">
+    <span id="freqVal">440</span>
+    <span>Hz</span>
+  </div>
+  <input type="range" id="a4Slider" min="430" max="450" value="440">
+</div>
+
+<div class="card">
+  <div class="card-title">调式选择</div>
+  <div class="mode-buttons">
+    <button class="mode-btn active" data-mode="chaozhou">潮州音乐</button>
+    <button class="mode-btn" data-mode="equal">十二平均律</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">本曲宫音（1 = F4）</div>
+  <div id="dialBox">
+    <div class="dial">
+      <div class="dial-mark lbl-50"></div>
+      <div class="dial-mark lbl0"></div>
+      <div class="dial-mark lblp50"></div>
+      <div class="dial-label lbl-50">-50</div>
+      <div class="dial-label lbl0">0</div>
+      <div class="dial-label lblp50">+50</div>
+      <div class="needle" id="needle"></div>
+      <div class="needle-base"></div>
+    </div>
+  </div>
+  <button id="micBtn">开启麦克风调音</button>
+  <div class="info-text" id="infoText"></div>
+</div>
+
+<div class="card">
+  <div class="card-title">当前调式参照音（点击试听对照）</div>
+  <div id="refList"></div>
+</div>
+
+<script>
+const A4_DEFAULT = 440;
+const STAY_MS = 2300;
+let mode = "chaozhou";
+let a4 = A4_DEFAULT;
+let audioCtx, analyser, micStream;
+let stableTimer = null;
+let lastCents = 0;
+let needleAngle = 0;
+
+// 潮州音乐偏移：1~7，音分
+const chaoOff = [0, -4, -20, 30, -4, -9, -30];
+const noteNames = ["F4","G4","A4","Bb4","C5","D5","E5"];
+
+const a4Slider = document.getElementById("a4Slider");
+const freqVal = document.getElementById("freqVal");
+const micBtn = document.getElementById("micBtn");
+const needle = document.getElementById("needle");
+const infoText = document.getElementById("infoText");
+const refList = document.getElementById("refList");
+const modeBtns = document.querySelectorAll(".mode-btn");
+
+a4Slider.oninput = () => {
+  a4 = Number(a4Slider.value);
+  freqVal.textContent = a4;
+  renderRef();
+};
+
+modeBtns.forEach(btn=>{
+  btn.onclick = ()=>{
+    modeBtns.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    mode = btn.dataset.mode;
+    renderRef();
+  }
+});
+
+micBtn.onclick = async ()=>{
+  if(micStream){
+    stopMic();
+    return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    micStream = stream;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 2048;
+    const source = audioCtx.createMediaStreamSource(stream);
+    source.connect(analyser);
+    micBtn.classList.add("on");
+    micBtn.textContent = "麦克风已开启";
+    loopDetect();
+  }catch(e){
+    infoText.textContent = "麦克风权限失败";
+  }
+};
+
+function stopMic(){
+  if(micStream) micStream.getTracks().forEach(t=>t.stop());
+  micStream = null;
+  if(audioCtx) audioCtx.close();
+  audioCtx = null;
+  micBtn.classList.remove("on");
+  micBtn.textContent = "开启麦克风调音";
+  setNeedle(0);
+}
+
+function freqToCents(freq, targetFreq){
+  return 1200 * Math.log2(freq / targetFreq);
+}
+
+function getTargetFreq(idx){
+  // idx 0~6 对应 1~7
+  const midiF = 53; // F4
+  let midi = midiF + idx;
+  let f = a4 * Math.pow(2, (midi - 69)/12);
+  if(mode === "chaozhou"){
+    f *= Math.pow(2, chaoOff[idx]/1200);
+  }
+  return f;
+}
+
+function renderRef(){
+  refList.innerHTML = "";
+  for(let i=0;i<7;i++){
+    const f = getTargetFreq(i);
+    const item = document.createElement("div");
+    item.className = "ref-item";
+    item.innerHTML = `<span class="ref-name">${i+1} ${noteNames[i]} ${f.toFixed(2)} Hz ${mode==="chaozhou"?chaoOff[i]+" 音分":""}</span>
+    <button class="ref-play">▶</button>`;
+    item.querySelector(".ref-play").onclick = ()=>playTone(f);
+    refList.appendChild(item);
+  }
+}
+
+function playTone(freq){
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ac.createOscillator();
+  const gain = ac.createGain();
+  osc.connect(gain);
+  gain.connect(ac.destination);
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.2, ac.currentTime);
+  osc.start();
+  osc.stop(ac.currentTime + 0.8);
+}
+
+function setNeedle(cents){
+  // -50 ~ +50 映射 -45 ~ +45 度
+  const clamp = Math.max(-50, Math.min(50, cents));
+  const deg = clamp * 0.9;
+  needle.style.transform = `rotate(${deg}deg)`;
+}
+
+function findPitch(buffer, sampleRate){
+  // 简单自相关基频
+  const N = buffer.length;
+  let bestLag = 0;
+  let bestCorr = -1;
+  for(let lag=50;lag<800;lag++){
+    let sum=0;
+    for(let i=0;i<N-lag;i++) sum += buffer[i]*buffer[i+lag];
+    if(sum>bestCorr){ bestCorr=sum; bestLag=lag; }
+  }
+  if(bestCorr < 0.1) return null;
+  return sampleRate / bestLag;
+}
+
+async function loopDetect(){
+  if(!analyser) return;
+  const buf = new Float32Array(analyser.fftSize);
+  analyser.getFloatTimeDomainData(buf);
+  const f = findPitch(buf, audioCtx.sampleRate);
+  if(f){
+    // 找最接近的潮乐/十二平均律目标
+    let bestCents = Infinity;
+    let bestName = "";
+    for(let i=0;i<7;i++){
+      const t = getTargetFreq(i);
+      const c = freqToCents(f, t);
+      if(Math.abs(c) < Math.abs(bestCents)){
+        bestCents = c;
+        bestName = noteNames[i];
+      }
+    }
+    // 稳定计时
+    clearTimeout(stableTimer);
+    lastCents = bestCents;
+    setNeedle(bestCents);
+    infoText.textContent = `检测：${f.toFixed(1)} Hz | ${bestName} 偏差 ${bestCents.toFixed(1)} 音分`;
+    stableTimer = setTimeout(()=>{
+      // 停留结束回零
+      setNeedle(0);
+      infoText.textContent = "";
+    }, STAY_MS);
+  }
+  requestAnimationFrame(loopDetect);
+}
+
+renderRef();
+setNeedle(0);
+</script>
+</body>
+</html>
