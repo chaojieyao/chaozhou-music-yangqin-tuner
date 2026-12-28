@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -27,29 +28,73 @@
     padding-bottom:env(safe-area-inset-bottom); min-height:100vh;
   }
   .wrap{max-width:520px;margin:0 auto;padding:18px 16px 44px;}
+
+  /* ===== 顶部 ===== */
   header{text-align:center;padding:10px 0 18px;}
-  header h1{font-size:23px;margin:0 0 6px;letter-spacing:3px;color:var(--gold);font-weight:800;}
+  header h1{
+    font-size:23px;margin:0 0 6px;letter-spacing:3px;color:var(--gold);
+    font-weight:800;
+  }
   header p{font-size:12px;margin:0;color:var(--sub);letter-spacing:.5px;}
-  .card{background:linear-gradient(180deg, var(--card) 0%, #221a13 100%);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:15px;box-shadow:var(--shadow);}
-  .card h2{font-size:13px;margin:0 0 14px;color:var(--sub);font-weight:600;letter-spacing:1px;}
+
+  /* ===== 卡片 ===== */
+  .card{
+    background:linear-gradient(180deg, var(--card) 0%, #221a13 100%);
+    border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:15px;
+    box-shadow:var(--shadow);
+  }
+  .card h2{
+    font-size:13px;margin:0 0 14px;color:var(--sub);font-weight:600;
+    letter-spacing:1px;
+  }
+
+  /* ===== A4 基准 ===== */
   .a4-row{display:flex;align-items:baseline;justify-content:space-between;}
   .a4-val{font-size:36px;font-weight:800;color:var(--ink);letter-spacing:1px;}
   .a4-val small{font-size:14px;color:var(--sub);font-weight:500;margin-left:5px;}
   .a4-label{font-size:13px;color:var(--sub);}
-  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;margin:16px 0 6px;height:6px;border-radius:999px;background:var(--card3);outline:none;}
-  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--gold) var(--fill,50%),var(--card3) var(--fill,50%));}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--gold);margin-top:-8px;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer;}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;margin:16px 0 6px;
+    height:6px;border-radius:999px;background:var(--card3);outline:none;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;
+    background:linear-gradient(90deg,var(--gold) var(--fill,50%),var(--card3) var(--fill,50%));}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+    background:#fff;border:3px solid var(--gold);margin-top:-8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer;
+  }
   input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:var(--card3);}
   input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:var(--gold);}
   input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--gold);}
   .a4-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--sub2);margin-top:4px;}
+
+  /* ===== 调式按钮 ===== */
   .mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
-  .mode-btn{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:13px 4px;text-align:center;color:var(--ink);font-size:13px;cursor:pointer;transition:all .15s ease;}
-  .mode-btn.active{background:linear-gradient(180deg,var(--gold) 0%,var(--gold-deep) 100%);border-color:var(--gold);color:#2a1f14;font-weight:700;box-shadow:0 6px 16px rgba(232,184,106,.25);}
+  .mode-btn{
+    background:var(--card2);border:1px solid var(--line);border-radius:15px;
+    padding:13px 4px;text-align:center;color:var(--ink);font-size:13px;cursor:pointer;
+    transition:all .15s ease;
+  }
+  .mode-btn .num{display:block;font-size:11px;color:var(--sub2);margin-bottom:4px;}
+  .mode-btn.active{
+    background:linear-gradient(180deg,var(--gold) 0%,var(--gold-deep) 100%);
+    border-color:var(--gold);color:#2a1f14;font-weight:700;
+    box-shadow:0 6px 16px rgba(232,184,106,.25);
+  }
+  .mode-btn.active .num{color:#5a4326;}
   .mode-desc{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--sub);}
+
+  /* ===== 宫音下拉 ===== */
   .ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
   .ctrl-row label{font-size:13px;color:var(--sub);}
-  select{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600;}
+  select{
+    background:var(--card2);color:var(--ink);border:1px solid var(--line);
+    border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600;
+  }
+
+  /* ===== 仪表盘 ===== */
   .meter-card{text-align:center;}
   .dial{position:relative;width:100%;max-width:400px;margin:6px auto 0;}
   .dial svg{width:100%;height:auto;display:block;}
@@ -57,23 +102,48 @@
   .readout .note{font-size:38px;font-weight:800;letter-spacing:1px;color:var(--ink);min-height:46px;}
   .readout .note small{font-size:18px;color:var(--sub);font-weight:500;}
   .readout .freq{font-size:14px;color:var(--sub);margin-top:4px;min-height:20px;}
-  .cents-badge{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;padding:5px 16px;border-radius:999px;letter-spacing:.5px;}
+  .cents-badge{
+    display:inline-block;margin-top:8px;font-size:14px;font-weight:600;
+    padding:5px 16px;border-radius:999px;letter-spacing:.5px;
+  }
   .cents-good{background:rgba(111,196,125,.16);color:var(--good);border:1px solid rgba(111,196,125,.35);}
   .cents-off{background:rgba(224,113,95,.14);color:var(--bad);border:1px solid rgba(224,113,95,.3);}
   .target-line{font-size:12.5px;color:var(--sub);margin-top:8px;min-height:18px;}
-  .mic-btn{display:block;width:100%;padding:16px;border:none;border-radius:17px;background:linear-gradient(180deg,var(--gold) 0%,var(--gold-deep) 100%);color:#2a1f14;font-size:16px;font-weight:800;letter-spacing:3px;cursor:pointer;box-shadow:0 8px 22px rgba(232,184,106,.22);transition:all .15s ease;}
-  .mic-btn.on{background:linear-gradient(180deg,var(--good) 0%,#4fa660 100%);color:#0f1f13;box-shadow:0 8px 22px rgba(111,196,125,.22);}
+
+  /* ===== 麦克风按钮 ===== */
+  .mic-btn{
+    display:block;width:100%;padding:16px;border:none;border-radius:17px;
+    background:linear-gradient(180deg,var(--gold) 0%,var(--gold-deep) 100%);
+    color:#2a1f14;font-size:16px;font-weight:800;letter-spacing:3px;cursor:pointer;
+    box-shadow:0 8px 22px rgba(232,184,106,.22);transition:all .15s ease;
+  }
+  .mic-btn.on{
+    background:linear-gradient(180deg,var(--good) 0%,#4fa660 100%);
+    color:#0f1f13;box-shadow:0 8px 22px rgba(111,196,125,.22);
+  }
   .mic-hint{font-size:11.5px;color:var(--sub2);text-align:center;margin:10px 6px 0;line-height:1.6;}
+
+  /* ===== 参照音列表 ===== */
   .ref-list{display:flex;flex-direction:column;gap:9px;}
-  .ref-item{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:13px 14px;cursor:pointer;transition:all .15s ease;}
+  .ref-item{
+    display:flex;align-items:center;gap:12px;background:var(--card2);
+    border:1px solid var(--line);border-radius:15px;padding:13px 14px;cursor:pointer;
+    transition:all .15s ease;
+  }
   .ref-item.active{border-color:var(--gold);background:#3d2c1f;}
-  .ref-item .jin{font-size:15px;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;background:var(--card3);flex:none;}
+  .ref-item.dead{opacity:.38;}
+  .ref-item .jin{
+    font-size:15px;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+    color:var(--gold);font-weight:700;background:var(--card3);flex:none;
+  }
   .ref-item.active .jin{background:var(--gold);color:#2a1f14;}
   .ref-item .nm{flex:1;min-width:0;}
   .ref-item .nm .n{font-size:15px;font-weight:600;}
   .ref-item .nm .f{font-size:11.5px;color:var(--sub);margin-top:2px;}
   .ref-item .off{font-size:11px;color:var(--sub2);width:74px;text-align:right;}
   .ref-item .play{font-size:14px;color:var(--gold);flex:none;}
+
+  /* ===== 说明 ===== */
   .tips{font-size:12px;color:var(--sub);line-height:1.8;}
   .tips b{color:var(--ink);}
   table.zhou{width:100%;border-collapse:collapse;margin-top:10px;font-size:11.5px;}
@@ -89,6 +159,7 @@
     <p>潮乐实测音分定音 · 读数停留 2.3 秒 · 指针音分指示</p>
   </header>
 
+  <!-- A4 基准 -->
   <section class="card">
     <h2>基准音 A4（430 – 450 Hz 自由调节）</h2>
     <div class="a4-row">
@@ -99,12 +170,14 @@
     <div class="a4-ticks"><span>430</span><span>440</span><span>450</span></div>
   </section>
 
+  <!-- 调式 -->
   <section class="card">
     <h2>调式选择</h2>
     <div class="mode-grid" id="modeGrid"></div>
     <div class="mode-desc" id="modeDesc"></div>
   </section>
 
+  <!-- 宫音与仪表 -->
   <section class="card meter-card">
     <div class="ctrl-row" style="margin-bottom:12px;">
       <label for="rootSelect">本曲宫音（1 = ）</label>
@@ -113,7 +186,9 @@
 
     <div class="dial">
       <svg viewBox="0 0 360 210" id="dialSvg">
+        <!-- 外环 -->
         <path d="M 30 185 A 150 150 0 0 1 330 185" fill="none" stroke="#3a2c21" stroke-width="12" stroke-linecap="round"/>
+        <!-- 准音绿区（±10 音分） -->
         <path d="M 127.5 151.7 A 150 150 0 0 1 232.5 151.7" fill="none" stroke="rgba(111,196,125,.35)" stroke-width="12" stroke-linecap="round"/>
         <g id="tickG"></g>
         <line id="needle" x1="180" y1="185" x2="180" y2="52" stroke="#e8b86a" stroke-width="4" stroke-linecap="round"/>
@@ -136,6 +211,7 @@
   <button class="mic-btn" id="micBtn">开启麦克风调音</button>
   <p class="mic-hint">需在手机浏览器中授权麦克风；想安装到桌面，请用浏览器菜单选择「添加到主屏幕 / 安装应用」。</p>
 
+  <!-- 参照音列 -->
   <section class="card">
     <h2>当前调式参照音（点击试听对照）</h2>
     <div class="ref-list" id="refList"></div>
@@ -143,14 +219,14 @@
 
   <section class="card tips">
     <h2>潮乐律制说明</h2>
-    <p>潮乐参数：1：0、2：-4、3：-20、4：+30、5：-4、6：-9、7：-30。潮州音乐模式以潮乐目标频率作为 0 音分基准；十二平均律使用标准律基准。</p>
+    <p>潮乐固定音乐器传统接近<b>七平均律</b>（八度七等分，二度约 171 音分），<b>不是十二平均律</b>；表中偏移为相对平均律自然音级的实测参照音分，重三、重六、活五等中立音按此预留。</p>
     <table class="zhou" id="zhouTable">
       <thead><tr><th>唱名</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
       <tbody id="zhouBody"></tbody>
     </table>
     <p style="margin-top:8px;">1. 先定 <b>A4 基准</b>与<b>宫音</b>，再选参照音逐弦对照。</p>
     <p>2. 指针居中偏绿即为音准；偏左=偏低，偏右=偏高，实测允许约 ±5 音分。</p>
-    <p>3. 潮州音乐模式下按潮乐定音回中；切到十二平均律，同一根弦会显示对应的偏移。</p>
+    <p>3. 潮州音乐模式下的 4、7 为中立音，按韵味微调；切到十二平均律可做对照校音。</p>
   </section>
 
 </div>
@@ -158,30 +234,51 @@
 <script>
 (function(){
   "use strict";
+
   var NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+
+  // 唱名 1..7 对应七声自然音级相对宫的半音骨架（do re mi fa sol la si）
   var SCALE_STEP = [0, 2, 4, 5, 7, 9, 11];
   var JIN = ['宫','商','角','清角','徵','羽','变宫'];
-  var CHAOZHOU_OFF = [0, -4, -20, 30, -4, -9, -30];
+
+  // 潮乐实测音分偏移（相对对应平均律自然音级）
+  // 1:0  2:-4  3:-20  4:+30  5:-4  6:-9  7:-30
+  var BASE_CENTS = [0, -4, -20, 30, -4, -9, -30];
 
   var MODES = {
-    1:{ name:'潮州音乐', desc:'潮乐自定义偏移，以潮乐目标频率为 0 基准。', off:CHAOZHOU_OFF, dead:[] },
-    2:{ name:'十二平均律', desc:'标准十二平均律，无额外偏移。', off:[0,0,0,0,0,0,0], dead:[] }
+    1:{ name:'潮州音乐', desc:'按潮乐实测音分定弦，七声自然音级预留偏低/偏高的中立音韵味。',
+        off:BASE_CENTS.slice(), dead:[] },
+    2:{ name:'十二平均律', desc:'不带潮乐偏移，按十二平均律自然音级定音，用于对照或合奏校音。',
+        off:[0,0,0,0,0,0,0], dead:[] }
   };
 
+  // 宫音可选（潮乐常用 1=F）
   var ROOTS = [
     {label:'F4', midi:65}, {label:'C4', midi:60}, {label:'D4', midi:62},
     {label:'G4', midi:67}, {label:'A4', midi:69}
   ];
 
-  var HOLD_MS = 2300;
+  var HOLD_MS = 2300;   // 稳定读数停留 2.3 秒后再归零
+  var ANCHOR_MS = 1500; // 目标唱名锁定时长，避免指针在相邻音间跳动
+  var FREQ_JUMP = 0.08; // 与上一帧频率偏差超过 8% 视为跳变帧，忽略
+  var STABLE_N = 3;     // 切换目标需连续命中的帧数
+
   var state = {
     a4: 440, mode: 1, rootMidi: 65,
     target: null, running: false,
     audioCtx: null, analyser: null, stream: null, raf: 0, buf: null,
-    lastValidTime: 0, lastCents: null, lastInfo: null, refOsc: null
+    lastValidTime: 0, lastCents: null, lastInfo: null,
+    refOsc: null,
+    lockedRef: null, lockedUntil: 0, stableCount: 0,
+    lastFreq: null, displayCents: null
   };
 
   var $ = function(id){ return document.getElementById(id); };
+
+  function resetAnchor(){
+    state.lockedRef = null; state.lockedUntil = 0;
+    state.stableCount = 0; state.lastFreq = null; state.displayCents = null;
+  }
 
   function midiToFreq(midi, offCents){
     offCents = offCents || 0;
@@ -198,6 +295,7 @@
     return { midi:midi, cents:cents, name:NOTE_NAMES[((midi%12)+12)%12], octave:Math.floor(midi/12)-1 };
   }
 
+  /* ---------- 调式按钮 ---------- */
   var modeGrid = $('modeGrid');
   Object.keys(MODES).forEach(function(k){
     var b = document.createElement('div');
@@ -205,7 +303,7 @@
     b.innerHTML = MODES[k].name;
     b.addEventListener('click', function(){
       state.mode = parseInt(k,10);
-      state.target = null;
+      state.target = null; resetAnchor();
       Array.prototype.forEach.call(modeGrid.children, function(c,i){
         c.classList.toggle('active', Object.keys(MODES)[i]==k);
       });
@@ -216,6 +314,7 @@
   });
   $('modeDesc').textContent = MODES[1].desc;
 
+  /* ---------- 宫音下拉 ---------- */
   var rootSelect = $('rootSelect');
   ROOTS.forEach(function(r){
     var opt = document.createElement('option');
@@ -225,9 +324,10 @@
   rootSelect.value = state.rootMidi;
   rootSelect.addEventListener('change', function(){
     state.rootMidi = parseInt(this.value,10);
-    state.target = null; renderRefList();
+    state.target = null; resetAnchor(); renderRefList();
   });
 
+  /* ---------- A4 滑块 ---------- */
   var slider = $('a4Slider');
   function fillSlider(){
     var pct = (state.a4 - 430) / (450 - 430) * 100;
@@ -243,6 +343,7 @@
   });
   fillSlider();
 
+  /* ---------- 仪表刻度 ---------- */
   var tickG = $('tickG');
   for(var c=-50; c<=50; c+=10){
     var ang = (-90 + (c+50)/100*180) * Math.PI/180;
@@ -263,6 +364,7 @@
     needle.setAttribute('y2', 185 - 128*Math.cos(ang));
   }
 
+  /* ---------- 参照音 ---------- */
   function buildRefs(){
     var mode = MODES[state.mode];
     var refs = [];
@@ -299,6 +401,7 @@
       item.addEventListener('click', function(){
         if(r.dead) return;
         state.target = { midi:r.midi, off:r.off, freq:r.freq, label:r.num+' '+r.jin+' '+r.name };
+        resetAnchor();
         playRef(r.freq);
         Array.prototype.forEach.call(list.children, function(c){ c.classList.remove('active'); });
         item.classList.add('active');
@@ -319,6 +422,7 @@
     body.innerHTML = row1;
   }
 
+  /* ---------- 参照音播放 ---------- */
   function ensureCtx(){
     if(!state.audioCtx){
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -345,12 +449,14 @@
     if(state.refOsc){ try{ state.refOsc.stop(); }catch(e){} state.refOsc=null; }
   }
 
+  /* ---------- 测频（自相关） ---------- */
   function autoCorrelate(buf, sr){
     var SIZE = buf.length;
     var rms = 0;
     for(var i=0;i<SIZE;i++){ rms += buf[i]*buf[i]; }
     rms = Math.sqrt(rms/SIZE);
     if(rms < 0.015) return -1;
+
     var minLag = Math.max(2, Math.floor(sr/2000));
     var maxLag = Math.min(SIZE-2, Math.ceil(sr/65));
     function corr(lag){
@@ -370,6 +476,7 @@
     return sr/(bestLag+shift);
   }
 
+  // 在当前调式参照音里找最近唱名
   function matchJin(freq){
     var refs = buildRefs();
     var best = null, bestC = 1200;
@@ -384,41 +491,79 @@
     $('noteName').textContent = '—';
     $('freqText').textContent = '等待琴弦声音...';
     var badge=$('centsBadge'); badge.textContent='等待拾音'; badge.className='cents-badge';
+    state.displayCents = null;
     setNeedle(0);
   }
 
   function updateReadout(freq, now){
     if(freq && freq>0){
-      state.lastValidTime = now;
-      var cents;
-      var labelText, subText;
-      if(state.target){
-        // 选中目标音：以目标频率为 0 基准
-        cents = 1200 * Math.log2(freq / state.target.freq);
-        labelText = state.target.label;
-        subText = '目标 '+state.target.freq.toFixed(2)+' Hz · 实测 '+freq.toFixed(2)+' Hz';
-      } else {
-        var m = matchJin(freq);
-        if(m){
-          cents = 1200 * Math.log2(freq / m.freq);
-          labelText = m.num+' '+m.jin+' · '+m.name;
-          subText = freq.toFixed(2)+' Hz';
-        }else{
-          var info = freqToNearest(freq);
-          cents = info.cents;
-          labelText = info.name + info.octave;
-          subText = freq.toFixed(2)+' Hz';
+      // 跳变帧过滤：与上一帧频率偏差过大，视为误检，沿用上次读数
+      if(state.lastFreq !== null && state.lastInfo){
+        if(Math.abs(freq/state.lastFreq - 1) > FREQ_JUMP){
+          renderInfo(state.lastInfo);
+          return;
         }
       }
-      state.lastCents = cents;
-      state.lastInfo = { title: labelText, sub: subText, cents: cents };
+      state.lastFreq = freq;
+      state.lastValidTime = now;
+
+      var info = freqToNearest(freq);
+      var cents, label, subText;
+
+      if(state.target){
+        // 选中目标音：以目标频率为 0 基准
+        cents = 1200*Math.log2(freq/state.target.freq);
+        state.lastCents = cents;
+        state.lastInfo = {
+          title: state.target.label,
+          sub: '目标 '+state.target.freq.toFixed(2)+' Hz · 实测 '+freq.toFixed(2)+' Hz',
+          cents: cents
+        };
+      } else {
+        var m = matchJin(freq);
+        var locked = state.lockedRef && now < state.lockedUntil ? state.lockedRef : null;
+
+        // 目标唱名锁定：同一唱名维持锁定；新目标需连续命中 STABLE_N 帧才切换
+        if(m){
+          if(locked && m.midi === locked.midi){
+            state.lockedUntil = now + ANCHOR_MS;
+            state.stableCount = 0;
+          } else if(!locked){
+            state.lockedRef = m; state.lockedUntil = now + ANCHOR_MS; state.stableCount = 0;
+          } else {
+            state.stableCount++;
+            if(state.stableCount >= STABLE_N){
+              state.lockedRef = m; state.lockedUntil = now + ANCHOR_MS; state.stableCount = 0;
+            }
+          }
+        }
+        var useRef = (state.lockedRef && now < state.lockedUntil) ? state.lockedRef : null;
+
+        if(useRef){
+          // 以当前调式参照音（潮乐目标频率）为 0 音分基准
+          cents = 1200 * Math.log2(freq / useRef.freq);
+          label = useRef.num+' '+useRef.jin+' · '+info.name+info.octave;
+          subText = freq.toFixed(2)+' Hz';
+        } else if(state.mode === 1){
+          // 潮乐模式尚未锁定到参照音：不回退十二平均律基准，沿用上次读数
+          if(state.lastInfo){ renderInfo(state.lastInfo); return; }
+          cents = 0; label = info.name+info.octave; subText = freq.toFixed(2)+' Hz';
+        } else {
+          // 十二平均律模式：以标准音符为基准
+          cents = info.cents; label = info.name+info.octave; subText = freq.toFixed(2)+' Hz';
+        }
+        state.lastCents = cents;
+        state.lastInfo = { title: label, sub: subText, cents: cents };
+      }
       renderInfo(state.lastInfo);
       return;
     }
+
+    // 无有效音：停留期内沿用上次读数，超过 2.3 秒才清空
     if(now - state.lastValidTime < HOLD_MS){
       if(state.lastInfo) renderInfo(state.lastInfo);
     } else {
-      state.lastCents = null; state.lastInfo = null;
+      state.lastCents = null; state.lastInfo = null; resetAnchor();
       showIdle();
     }
   }
@@ -430,7 +575,11 @@
     var d = info.cents;
     badge.textContent = (d>0?'+':'') + d.toFixed(1) + ' 音分 ' + (d>3?'偏高':d<-3?'偏低':'已准');
     badge.className = 'cents-badge ' + (Math.abs(d)<=5?'cents-good':'cents-off');
-    setNeedle(d);
+    // 指针平滑过渡，避免读数跳变造成指针来回甩
+    if(state.displayCents === null) state.displayCents = d;
+    state.displayCents += (d - state.displayCents) * 0.45;
+    if(Math.abs(state.displayCents - d) < 0.2) state.displayCents = d;
+    setNeedle(state.displayCents);
   }
 
   function tick(){
@@ -468,7 +617,7 @@
     cancelAnimationFrame(state.raf);
     if(state.stream){ state.stream.getTracks().forEach(function(t){ t.stop(); }); state.stream=null; }
     state.analyser=null; stopRef();
-    state.lastValidTime=0; state.lastCents=null; state.lastInfo=null;
+    state.lastValidTime=0; state.lastCents=null; state.lastInfo=null; resetAnchor();
     var btn=$('micBtn'); btn.classList.remove('on'); btn.textContent='开启麦克风调音';
     showIdle();
   }
